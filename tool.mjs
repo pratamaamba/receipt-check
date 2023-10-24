@@ -9,3 +9,10 @@ export function parse(source) {
   });
 }
 
+export function verify(records, read) {
+  return parse(records).map(item => {
+    const actual = createHash('sha256').update(read(item.path)).digest('hex');
+    return { path: item.path, matches: actual === item.expected };
+  });
+}
+
