@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -16,3 +17,8 @@ export function verify(records, read) {
   });
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const manifest=readFileSync(process.argv[2],'utf8');
+  const result=verify(manifest,path=>readFileSync(path));
+  console.log(JSON.stringify(result,null,2));
+}
